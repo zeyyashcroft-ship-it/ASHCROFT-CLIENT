@@ -1,10 +1,11 @@
 name: Build
-on: [push, pull_request, workflow_dispatch]
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: unzip -o ashcroft-client-emas.zip -d project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -13,7 +14,8 @@ jobs:
         with:
           gradle-version: '9.5.0'
       - run: gradle build --stacktrace
+        working-directory: project
       - uses: actions/upload-artifact@v4
         with:
           name: ashcroft-client
-          path: build/libs/*.jar
+          path: project/build/libs/*.jar
